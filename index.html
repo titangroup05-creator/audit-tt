@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1F3864">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Аудит ТТ">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Аудит ТТ — Titan Group</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#F0F2F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{overflow-x:hidden}
+.app-bar{position:sticky;top:0;z-index:100;background:#1F3864;padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.25)}
+.app-bar-title{color:#fff;font-size:16px;font-weight:600;letter-spacing:0.2px}
+.app-bar-date{color:rgba(255,255,255,0.65);font-size:12px}
+.wrap{padding:12px 12px 32px;max-width:480px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.section-label{font-size:11px;font-weight:600;color:#8A94A6;text-transform:uppercase;letter-spacing:0.9px;margin-bottom:12px}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{font-size:13px;color:#6B7280;display:block;margin-bottom:5px;font-weight:500}
+.field input,.field select,.field textarea{
+  width:100%;font-size:16px;padding:11px 14px;
+  border-radius:12px;border:1.5px solid #E5E7EB;
+  background:#FAFAFA;color:#111827;outline:none;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color 0.15s
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#1F3864;background:#fff}
+.field textarea{height:72px;resize:none;font-size:14px}
+.brand-card{background:#fff;border-radius:16px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.brand-header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.brand-name{font-size:15px;font-weight:600;color:#111827}
+.brand-badge{background:#EEF2FF;color:#3730A3;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px}
+.brand-body{padding:0 16px 14px}
+.sku-row{display:grid;grid-template-columns:1fr 68px;align-items:center;gap:10px;margin-bottom:8px}
+.sku-row:last-child{margin-bottom:0}
+.sku-label{font-size:14px;color:#374151}
+.sku-input{
+  width:68px;text-align:center;font-size:18px;font-weight:600;
+  padding:8px 4px;border-radius:10px;
+  border:1.5px solid #E5E7EB;background:#FAFAFA;color:#1F3864;
+  outline:none;-webkit-appearance:none;appearance:none;
+  transition:border-color 0.15s
+}
+.sku-input:focus{border-color:#1F3864;background:#fff}
+.comment-wrap{margin-top:10px;padding-top:10px;border-top:1px solid #F3F4F6}
+.comment-wrap label{font-size:12px;color:#9CA3AF;display:block;margin-bottom:5px;font-weight:500}
+.comment-wrap textarea{
+  width:100%;font-size:13px;padding:9px 12px;border-radius:10px;
+  border:1.5px solid #E5E7EB;background:#FAFAFA;color:#374151;
+  height:60px;resize:none;outline:none;
+  transition:border-color 0.15s
+}
+.comment-wrap textarea:focus{border-color:#1F3864;background:#fff}
+.total-bar{background:linear-gradient(135deg,#1F3864,#2E75B6);border-radius:16px;padding:16px 20px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(31,56,100,0.3)}
+.total-bar-label{color:rgba(255,255,255,0.75);font-size:13px;font-weight:500}
+.total-bar-value{color:#fff;font-size:32px;font-weight:700;letter-spacing:-0.5px}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbtn{
+  padding:11px 8px;border-radius:12px;
+  border:1.5px solid #E5E7EB;background:#FAFAFA;
+  font-size:13px;color:#6B7280;cursor:pointer;
+  text-align:center;font-weight:500;
+  transition:all 0.15s;-webkit-appearance:none
+}
+.sbtn:active{transform:scale(0.97)}
+.sbtn.s-green{background:#ECFDF5;border-color:#10B981;color:#065F46;font-weight:600}
+.sbtn.s-red{background:#FEF2F2;border-color:#EF4444;color:#991B1B;font-weight:600}
+.sbtn.s-amber{background:#FFFBEB;border-color:#F59E0B;color:#92400E;font-weight:600}
+.sbtn.s-blue{background:#EFF6FF;border-color:#3B82F6;color:#1E40AF;font-weight:600}
+.submit-btn{
+  width:100%;padding:16px;
+  background:#1F3864;color:#fff;border:none;
+  border-radius:16px;font-size:16px;font-weight:600;
+  cursor:pointer;letter-spacing:0.3px;
+  box-shadow:0 4px 12px rgba(31,56,100,0.35);
+  transition:opacity 0.15s;-webkit-appearance:none
+}
+.submit-btn:active{opacity:0.85}
+.success-screen{
+  display:none;text-align:center;
+  background:#fff;border-radius:20px;padding:32px 24px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.08)
+}
+.success-icon{width:64px;height:64px;background:#ECFDF5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px}
+.success-title{font-size:20px;font-weight:700;color:#111827;margin-bottom:6px}
+.success-sub{font-size:14px;color:#6B7280;margin-bottom:24px}
+.next-btn{
+  width:100%;padding:14px;background:#F3F4F6;color:#374151;
+  border:none;border-radius:14px;font-size:15px;font-weight:600;
+  cursor:pointer;-webkit-appearance:none
+}
+.next-btn:active{opacity:0.8}
+.spinner{display:none;width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="app-bar">
+  <div class="app-bar-title">Аудит ТТ · Titan Group</div>
+  <div class="app-bar-date" id="hdr-date"></div>
+</div>
+
+<div class="wrap" id="form-wrap">
+
+  <div class="card">
+    <div class="section-label">Визит</div>
+    <div class="field">
+      <label>Мерчандайзер</label>
+      <select id="merch">
+        <option value="">— выберите —</option>
+        <option>Мерчандайзер 1</option>
+        <option>Мерчандайзер 2</option>
+        <option>Мерчандайзер 3</option>
+        <option>Мерчандайзер 4</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Название торговой точки</label>
+      <input type="text" id="tt-name" placeholder="Например: ЗЯ Ленина" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Адрес</label>
+      <input type="text" id="tt-addr" placeholder="Улица, дом" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Тип ТТ</label>
+      <select id="tt-type">
+        <option value="">— выберите —</option>
+        <option>Магазин</option>
+        <option>Супермаркет</option>
+        <option>Мини-маркет</option>
+        <option>Киоск</option>
+        <option>АЗС</option>
+        <option>Кафе / Ресторан</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- KINZA -->
+  <div class="brand-card">
+    <div class="brand-header">
+      <span class="brand-name">Kinza</span>
+      <span class="brand-badge" id="t-kinza">0 SKU</span>
+    </div>
+    <div class="brand-body">
+      <div class="sku-row"><span class="sku-label">Diet Cola</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Citrus</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Cola</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Lemon</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Lemon Zero</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Orange</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Гранат</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Черника</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Saudi Cocktail</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+      <div class="sku-row"><span class="sku-label">Lift-Up</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kinza" value="0"></div>
+    </div>
+  </div>
+
+  <!-- KUBAY -->
+  <div class="brand-card">
+    <div class="brand-header">
+      <span class="brand-name">Кубай</span>
+      <span class="brand-badge" id="t-kubay">0 SKU</span>
+    </div>
+    <div class="brand-body">
+      <div class="sku-row"><span class="sku-label">Кол-во SKU</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="kubay" value="0"></div>
+      <div class="comment-wrap"><label>Комментарий по наименованиям</label><textarea id="c-kubay" placeholder="Какие SKU есть на полке..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- PILIGRIM -->
+  <div class="brand-card">
+    <div class="brand-header">
+      <span class="brand-name">Пилигрим</span>
+      <span class="brand-badge" id="t-piligrim">0 SKU</span>
+    </div>
+    <div class="brand-body">
+      <div class="sku-row"><span class="sku-label">Кол-во SKU</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="piligrim" value="0"></div>
+      <div class="comment-wrap"><label>Комментарий по наименованиям</label><textarea id="c-piligrim" placeholder="Какие SKU есть на полке..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ESSENTUKI -->
+  <div class="brand-card">
+    <div class="brand-header">
+      <span class="brand-name">Ессентуки</span>
+      <span class="brand-badge" id="t-essentuki">0 SKU</span>
+    </div>
+    <div class="brand-body">
+      <div class="sku-row"><span class="sku-label">Кол-во SKU</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="essentuki" value="0"></div>
+      <div class="comment-wrap"><label>Комментарий по наименованиям</label><textarea id="c-essentuki" placeholder="Какие SKU есть на полке..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ASHTAU -->
+  <div class="brand-card">
+    <div class="brand-header">
+      <span class="brand-name">Аш Тау</span>
+      <span class="brand-badge" id="t-ashtau">0 SKU</span>
+    </div>
+    <div class="brand-body">
+      <div class="sku-row"><span class="sku-label">Кол-во SKU</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="ashtau" value="0"></div>
+      <div class="comment-wrap"><label>Комментарий по наименованиям</label><textarea id="c-ashtau" placeholder="Какие SKU есть на полке..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ALTA -->
+  <div class="brand-card">
+    <div class="brand-header">
+      <span class="brand-name">Альта</span>
+      <span class="brand-badge" id="t-alta">0 SKU</span>
+    </div>
+    <div class="brand-body">
+      <div class="sku-row"><span class="sku-label">Кол-во SKU</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="alta" value="0"></div>
+      <div class="comment-wrap"><label>Комментарий по наименованиям</label><textarea id="c-alta" placeholder="Какие SKU есть на полке..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- KRUPY -->
+  <div class="brand-card">
+    <div class="brand-header">
+      <span class="brand-name">Крупы</span>
+      <span class="brand-badge" id="t-krupy">0 SKU</span>
+    </div>
+    <div class="brand-body">
+      <div class="sku-row"><span class="sku-label">Кол-во SKU</span><input class="sku-input" type="number" inputmode="numeric" min="0" data-brand="krupy" value="0"></div>
+      <div class="comment-wrap"><label>Комментарий по наименованиям</label><textarea id="c-krupy" placeholder="Какие SKU есть на полке..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- GRAND TOTAL -->
+  <div class="total-bar">
+    <span class="total-bar-label">Итого SKU по точке</span>
+    <span class="total-bar-value" id="grand-total">0</span>
+  </div>
+
+  <!-- STATUS -->
+  <div class="card">
+    <div class="section-label">Статус заказа</div>
+    <div class="status-grid">
+      <button class="sbtn" data-cls="s-green" onclick="setStatus(this)">✓ Заказ оформлен</button>
+      <button class="sbtn" data-cls="s-red" onclick="setStatus(this)">✕ Товара нет</button>
+      <button class="sbtn" data-cls="s-amber" onclick="setStatus(this)">⏸ Отложен</button>
+      <button class="sbtn" data-cls="s-blue" onclick="setStatus(this)">＋ Новая точка</button>
+    </div>
+  </div>
+
+  <!-- COMMENT -->
+  <div class="card">
+    <div class="section-label">Задача / комментарий</div>
+    <div class="field" style="margin:0">
+      <textarea id="comment" placeholder="Общий комментарий по визиту..."></textarea>
+    </div>
+  </div>
+
+  <button class="submit-btn" id="submit-btn" onclick="submitForm()">
+    <span id="btn-text">Отправить отчёт</span>
+    <div class="spinner" id="spinner"></div>
+  </button>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Отчёт отправлен!</div>
+    <div class="success-sub" id="success-sub"></div>
+    <button class="next-btn" onclick="resetForm()">Следующая точка →</button>
+  </div>
+
+</div>
+
+<script>
+var SHEET_URL = 'ВСТАВЬТЕ_СЮДА_URL_ИЗ_APPS_SCRIPT';
+var selectedStatus = '';
+var brands = ['kinza','kubay','piligrim','essentuki','ashtau','alta','krupy'];
+
+document.getElementById('hdr-date').textContent =
+  new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+
+document.querySelectorAll('.sku-input').forEach(function(inp){
+  inp.addEventListener('focus',function(){if(this.value==='0')this.value='';});
+  inp.addEventListener('blur',function(){if(this.value==='')this.value='0';});
+  inp.addEventListener('input',function(){
+    recalc(this.dataset.brand);
+  });
+});
+
+function recalc(brand){
+  var inputs=document.querySelectorAll('[data-brand="'+brand+'"]');
+  var s=0;inputs.forEach(function(i){s+=parseInt(i.value)||0;});
+  document.getElementById('t-'+brand).textContent=s+' SKU';
+  var grand=0;
+  brands.forEach(function(b){
+    var el=document.getElementById('t-'+b);
+    grand+=parseInt(el.textContent)||0;
+  });
+  document.getElementById('grand-total').textContent=grand;
+}
+
+function setStatus(el){
+  document.querySelectorAll('.sbtn').forEach(function(b){b.className='sbtn';});
+  el.className='sbtn '+el.dataset.cls;
+  selectedStatus=el.textContent.replace(/^[✓✕⏸＋]\s*/,'');
+}
+
+function getVal(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function getSku(brand){
+  var inputs=document.querySelectorAll('[data-brand="'+brand+'"]');
+  var s=0;inputs.forEach(function(i){s+=parseInt(i.value)||0;});return s;
+}
+
+function submitForm(){
+  var merch=getVal('merch'),tt=getVal('tt-name');
+  if(!merch||!tt){alert('Заполните имя мерчандайзера и название ТТ');return;}
+
+  var kinzaInputs=document.querySelectorAll('[data-brand="kinza"]');
+  var kinzaVals=[];
+  kinzaInputs.forEach(function(i){kinzaVals.push(parseInt(i.value)||0);});
+
+  var payload={
+    datetime: new Date().toLocaleString('ru-RU'),
+    date: new Date().toLocaleDateString('ru-RU'),
+    merch: merch,
+    tt_name: tt,
+    tt_addr: getVal('tt-addr'),
+    tt_type: getVal('tt-type'),
+    k_diet_cola: kinzaVals[0],
+    k_citrus: kinzaVals[1],
+    k_cola: kinzaVals[2],
+    k_lemon: kinzaVals[3],
+    k_lemon_zero: kinzaVals[4],
+    k_orange: kinzaVals[5],
+    k_granat: kinzaVals[6],
+    k_chern: kinzaVals[7],
+    k_saudi: kinzaVals[8],
+    k_liftup: kinzaVals[9],
+    kubay: getSku('kubay'),       kubay_c: getVal('c-kubay'),
+    piligrim: getSku('piligrim'), piligrim_c: getVal('c-piligrim'),
+    essentuki: getSku('essentuki'),essentuki_c: getVal('c-essentuki'),
+    ashtau: getSku('ashtau'),     ashtau_c: getVal('c-ashtau'),
+    alta: getSku('alta'),         alta_c: getVal('c-alta'),
+    krupy: getSku('krupy'),       krupy_c: getVal('c-krupy'),
+    status: selectedStatus,
+    comment: getVal('comment'),
+    total: parseInt(document.getElementById('grand-total').textContent)||0
+  };
+
+  document.getElementById('btn-text').style.display='none';
+  document.getElementById('spinner').style.display='block';
+  document.getElementById('submit-btn').disabled=true;
+
+  if(SHEET_URL==='ВСТАВЬТЕ_СЮДА_URL_ИЗ_APPS_SCRIPT'){
+    setTimeout(function(){showSuccess(payload);},800);
+    return;
+  }
+
+  fetch(SHEET_URL,{method:'POST',body:JSON.stringify(payload)})
+    .then(function(){showSuccess(payload);})
+    .catch(function(){
+      fetch(SHEET_URL+'?'+new URLSearchParams(payload).toString())
+        .then(function(){showSuccess(payload);})
+        .catch(function(){alert('Ошибка отправки. Проверьте интернет.');resetBtn();});
+    });
+}
+
+function showSuccess(p){
+  document.getElementById('submit-btn').style.display='none';
+  document.getElementById('success-screen').style.display='block';
+  document.getElementById('success-sub').textContent=
+    p.tt_name+' · '+p.total+' SKU · '+(p.status||'статус не выбран');
+}
+
+function resetBtn(){
+  document.getElementById('btn-text').style.display='block';
+  document.getElementById('spinner').style.display='none';
+  document.getElementById('submit-btn').disabled=false;
+}
+
+function resetForm(){
+  document.querySelectorAll('.sku-input').forEach(function(i){i.value='0';});
+  ['merch','tt-name','tt-addr','tt-type','comment',
+   'c-kubay','c-piligrim','c-essentuki','c-ashtau','c-alta','c-krupy']
+   .forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+  brands.forEach(function(b){document.getElementById('t-'+b).textContent='0 SKU';});
+  document.getElementById('grand-total').textContent='0';
+  document.querySelectorAll('.sbtn').forEach(function(b){b.className='sbtn';});
+  selectedStatus='';
+  document.getElementById('success-screen').style.display='none';
+  document.getElementById('submit-btn').style.display='block';
+  resetBtn();
+  window.scrollTo(0,0);
+}
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
